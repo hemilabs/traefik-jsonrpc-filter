@@ -305,7 +305,7 @@ func (f *filterPlugin) ServeHTTP(rw http.ResponseWriter, req *http.Request) {
 		// body: upstreams such as go-ethereum execute a JSON-RPC body
 		// regardless of the HTTP method. They also cannot open a
 		// connection whose traffic is never inspected.
-		if req.Method == http.MethodConnect || req.Header.Get("Upgrade") != "" || !bodyEmpty(req) {
+		if req.Method == http.MethodConnect || len(req.Header.Values("Upgrade")) > 0 || !bodyEmpty(req) {
 			f.badRequest(rw)
 			return
 		}
