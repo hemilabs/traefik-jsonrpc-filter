@@ -144,7 +144,7 @@ func TestNew(t *testing.T) {
 		{
 			name: "unencodable block error",
 			config: &Config{
-				BlockedMethods: []BlockedMethod{{Pattern: "debug_*"}},
+				AllowedMethods: []string{"eth_*"},
 				BlockError:     &JSONRPCError{Data: map[any]any{"a": 1}},
 			},
 			wantErr: true,
